@@ -6,6 +6,7 @@ import Animated, {useAnimatedStyle, useSharedValue, withTiming} from 'react-nati
 
 import {TEAM_SIDEBAR_WIDTH} from '@constants/view';
 import {useTheme} from '@context/theme';
+import {tabletPanelProgress} from '@hooks/tablet_panel';
 import {makeStyleSheetFromTheme} from '@utils/theme';
 
 import AddTeam from './add_team';
@@ -22,6 +23,7 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => {
         container: {
             width: TEAM_SIDEBAR_WIDTH,
             height: '100%',
+            overflow: 'hidden',
             backgroundColor: theme.sidebarBg,
             paddingTop: 10,
         },
@@ -43,9 +45,11 @@ export default function TeamSidebar({iconPad, canJoinOtherTeams, hasMoreThanOneT
     const theme = useTheme();
     const styles = getStyleSheet(theme);
 
+    // The rail's own width (teams shown or not) times the shared tablet panel
+    // progress, so hiding the panel collapses the rail with the channel list.
     const transform = useAnimatedStyle(() => {
         return {
-            width: withTiming(width.value, {duration: 350}),
+            width: width.value * tabletPanelProgress.value,
         };
     }, []);
 
@@ -58,14 +62,17 @@ export default function TeamSidebar({iconPad, canJoinOtherTeams, hasMoreThanOneT
     }, [iconPad, marginTop]);
 
     useEffect(() => {
-        width.value = hasMoreThanOneTeam ? TEAM_SIDEBAR_WIDTH : 0;
+        width.value = withTiming(hasMoreThanOneTeam ? TEAM_SIDEBAR_WIDTH : 0, {duration: 350});
 
     // Update the shared value only when the hasMoreThanOneTeam changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [hasMoreThanOneTeam]);
 
     return (
-        <Animated.View style={[styles.container, transform]}>
+        <Animated.View
+            style={[styles.container, transform]}
+            testID='team_sidebar'
+        >
             <Animated.View style={[styles.listContainer, serverStyle]}>
                 <TeamList testID='team_sidebar.team_list'/>
                 {canJoinOtherTeams && (

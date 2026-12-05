@@ -21,6 +21,7 @@ import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
 import {useIsTablet} from '@hooks/device';
 import useDidUpdate from '@hooks/did_update';
+import {useIsTabletPanelCollapsed, useTabletPanelAnimation} from '@hooks/tablet_panel';
 import PerformanceMetricsManager from '@managers/performance_metrics_manager';
 import {navigateToScreen} from '@screens/navigation';
 import {NavigationStore, useCurrentScreen} from '@store/navigation_store';
@@ -85,6 +86,10 @@ const ChannelListScreen = (props: ChannelProps) => {
     const params = route.params as {direction: string};
     const canAddOtherServers = managedConfig?.allowOtherServers !== 'false';
     const isTabScreen = currentScreen && HOME_TAB_SCREENS.has(currentScreen);
+
+    // Drives the one animation the team rail and channel list share, and loads the stored choice.
+    useTabletPanelAnimation();
+    const panelCollapsed = useIsTabletPanelCollapsed();
 
     const handleBackPress = useCallback(() => {
         const focused = navigation.isFocused();
@@ -204,7 +209,7 @@ const ChannelListScreen = (props: ChannelProps) => {
             <AnnouncementBanner/>
             }
             <View style={styles.content}>
-                {canAddOtherServers && <Servers/>}
+                {canAddOtherServers && !panelCollapsed && <Servers/>}
                 <Animated.View
                     style={[styles.content, animated]}
                 >

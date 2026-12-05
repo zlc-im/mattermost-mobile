@@ -19,6 +19,7 @@ import {useTheme} from '@context/theme';
 import DatabaseManager from '@database/manager';
 import {useIsTablet} from '@hooks/device';
 import {useIsInitialSync} from '@hooks/is_initial_sync';
+import {tabletPanelProgress} from '@hooks/tablet_panel';
 import {useTeamsLoading} from '@hooks/teams_loading';
 import PlaybooksButton from '@playbooks/components/playbooks_button';
 import {getDefaultTeamId} from '@queries/servers/team';
@@ -114,7 +115,7 @@ const CategoriesList = ({
 
     useEffect(() => {
         if (isTablet) {
-            tabletWidth.value = getTabletWidth(moreThanOneTeam);
+            tabletWidth.value = withTiming(getTabletWidth(moreThanOneTeam), {duration: 350});
         }
 
         // tabletWidth is a sharedValue, so it's safe to ignore this warning
@@ -142,7 +143,12 @@ const CategoriesList = ({
             };
         }
 
-        return {maxWidth: withTiming(tabletWidth.value, {duration: 350})};
+        // The list's own width times the shared tablet panel progress, so hiding
+        // the panel collapses the list together with the team rail.
+        return {
+            maxWidth: tabletWidth.value * tabletPanelProgress.value,
+            overflow: 'hidden',
+        };
     }, [isTablet, width]);
 
     const threadButtonComponent = useMemo(() => {
