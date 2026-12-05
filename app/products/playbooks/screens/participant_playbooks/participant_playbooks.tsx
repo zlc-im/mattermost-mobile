@@ -131,6 +131,7 @@ const ParticipantPlaybooks = ({
             <>
                 <NavigationHeader
                     showBackButton={false}
+                    showTabletPanelToggle={true}
                     isLargeTitle={false}
                     title={intl.formatMessage({id: 'playbooks.participant_playbooks.title', defaultMessage: 'Playbook checklists'})}
                 />

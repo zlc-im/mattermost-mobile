@@ -97,6 +97,7 @@ const GlobalDraftsAndScheduledPosts = ({scheduledPostsEnabled, initialTab}: Glob
         >
             <NavigationHeader
                 showBackButton={!isTablet}
+                showTabletPanelToggle={true}
                 isLargeTitle={false}
                 onBackPress={onBackPress}
                 title={

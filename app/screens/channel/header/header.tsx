@@ -368,6 +368,7 @@ const ChannelHeader = ({
                 onTitlePress={onTitlePress}
                 rightButtons={rightButtons}
                 showBackButton={!isTablet || !isTabletView}
+                showTabletPanelToggle={isTabletView}
                 subtitle={subtitle}
                 subtitleCompanion={subtitleCompanion}
                 subtitleComponent={subtitleComponent}

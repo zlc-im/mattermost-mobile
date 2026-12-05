@@ -28,6 +28,9 @@ type Props = SearchProps & {
     lockValue?: number;
     hideHeader?: () => void;
     showBackButton?: boolean;
+
+    // Tablet layout only: shows the side panel toggle in the left slot when there is no back button.
+    showTabletPanelToggle?: boolean;
     subtitle?: string;
     subtitleCompanion?: React.ReactElement;
 
@@ -60,6 +63,7 @@ const NavigationHeader = forwardRef<SearchRef, Props>(({
     scrollValue,
     lockValue,
     showBackButton,
+    showTabletPanelToggle,
     subtitle,
     subtitleCompanion,
     subtitleComponent,
@@ -108,6 +112,7 @@ const NavigationHeader = forwardRef<SearchRef, Props>(({
                 rightButtons={rightButtons}
                 scrollValue={scrollValue}
                 showBackButton={showBackButton}
+                showTabletPanelToggle={showTabletPanelToggle}
                 subtitle={subtitle}
                 subtitleCompanion={subtitleCompanion}
                 subtitleComponent={subtitleComponent}

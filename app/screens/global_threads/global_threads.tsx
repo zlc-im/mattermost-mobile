@@ -126,6 +126,7 @@ const GlobalThreads = ({globalThreadsTab, hasUnreads, teamId}: Props) => {
         >
             <NavigationHeader
                 showBackButton={!isTablet}
+                showTabletPanelToggle={true}
                 isLargeTitle={false}
                 onBackPress={onBackPress}
                 title={

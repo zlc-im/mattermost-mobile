@@ -74,6 +74,7 @@ const AgentChatHeader = ({title, subtitle, showSubtitleCompanion, onHistoryPress
         <>
             <NavigationHeader
                 showBackButton={!isTablet}
+                showTabletPanelToggle={true}
                 isLargeTitle={false}
                 onBackPress={onBackPress}
                 onTitlePress={onPress}

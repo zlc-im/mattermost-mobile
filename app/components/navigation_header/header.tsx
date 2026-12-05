@@ -8,6 +8,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import CompassIcon from '@components/compass_icon';
 import NavigationButton, {type NavigationButtonProps} from '@components/navigation_button';
+import TabletPanelToggle from '@components/tablet_panel_toggle';
 import TouchableWithFeedback from '@components/touchable_with_feedback';
 import ViewConstants from '@constants/view';
 import {useIsTablet} from '@hooks/device';
@@ -26,6 +27,9 @@ type Props = {
     rightComponent?: React.ReactNode;
     scrollValue?: SharedValue<number>;
     showBackButton?: boolean;
+
+    // Tablet layout: puts the side panel toggle in the left slot when there is no back button.
+    showTabletPanelToggle?: boolean;
     subtitle?: string;
     subtitleCompanion?: React.ReactElement;
 
@@ -141,6 +145,7 @@ const Header = ({
     rightComponent,
     scrollValue,
     showBackButton = true,
+    showTabletPanelToggle = false,
     subtitle,
     subtitleCompanion,
     subtitleComponent,
@@ -181,18 +186,29 @@ const Header = ({
     const containerStyle = useMemo(() => (
         [styles.container, containerAnimatedStyle]), [styles, containerAnimatedStyle]);
 
+    const showPanelToggle = isTablet && showTabletPanelToggle && !showBackButton;
+
     const additionalTitleStyle = useMemo(() => {
+        let androidMarginLeft = showBackButton && !leftComponent ? 20 : 0;
+        if (showPanelToggle) {
+            androidMarginLeft = 40;
+        }
         return {
-            marginLeft: Platform.select({android: showBackButton && !leftComponent ? 20 : 0}),
+            marginLeft: Platform.select({android: androidMarginLeft}),
             paddingHorizontal: Platform.select({
                 ios: rightButtons?.length === 2 || rightComponent ? 90 : 60,
                 android: 8,
             }),
         };
-    }, [leftComponent, showBackButton, rightButtons, rightComponent]);
+    }, [leftComponent, showBackButton, showPanelToggle, rightButtons, rightComponent]);
 
     return (
         <Animated.View style={containerStyle}>
+            {showPanelToggle &&
+            <Animated.View style={styles.leftContainer}>
+                <TabletPanelToggle/>
+            </Animated.View>
+            }
             {showBackButton &&
             <Animated.View style={styles.leftContainer}>
                 <TouchableWithFeedback
