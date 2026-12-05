@@ -77,6 +77,10 @@ export const storeFirstLaunch = async (prepareRecordsOnly = false) => {
     return storeGlobal(GLOBAL_IDENTIFIERS.FIRST_LAUNCH, Date.now(), prepareRecordsOnly);
 };
 
+export const storeTabletPanelHidden = async (hidden: boolean) => {
+    return storeGlobal(GLOBAL_IDENTIFIERS.TABLET_PANEL_HIDDEN, hidden, false);
+};
+
 export const storeLastViewedTeamIdAndServer = async (teamId: string) => {
     const currentServerUrl = await getActiveServerUrl();
 

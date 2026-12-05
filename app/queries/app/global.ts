@@ -99,6 +99,11 @@ export const getFirstLaunch = async () => {
     return records[0].value;
 };
 
+export const getTabletPanelHidden = async (): Promise<boolean> => {
+    const records = await queryGlobalValue(GLOBAL_IDENTIFIERS.TABLET_PANEL_HIDDEN)?.fetch();
+    return records?.[0]?.value === true;
+};
+
 export const getLastViewedTeamIdAndServer = async () => {
     const records = await queryGlobalValue(GLOBAL_IDENTIFIERS.LAST_VIEWED_TEAM)?.fetch();
     return records?.[0]?.value;
