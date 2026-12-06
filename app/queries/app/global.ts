@@ -6,6 +6,7 @@ import {of as of$} from 'rxjs';
 import {switchMap} from 'rxjs/operators';
 
 import {GLOBAL_IDENTIFIERS, MM_TABLES} from '@constants/database';
+import {DEFAULT_MESSAGE_TEXT_SCALE, isMessageTextScale, type MessageTextScale} from '@constants/message_text_scale';
 import DatabaseManager from '@database/manager';
 
 import type {EphemeralModeAuditEvent} from '@constants/ephemeral_mode';
@@ -102,6 +103,12 @@ export const getFirstLaunch = async () => {
 export const getTabletPanelHidden = async (): Promise<boolean> => {
     const records = await queryGlobalValue(GLOBAL_IDENTIFIERS.TABLET_PANEL_HIDDEN)?.fetch();
     return records?.[0]?.value === true;
+};
+
+export const getMessageTextScale = async (): Promise<MessageTextScale> => {
+    const records = await queryGlobalValue(GLOBAL_IDENTIFIERS.MESSAGE_TEXT_SCALE)?.fetch();
+    const value = records?.[0]?.value;
+    return isMessageTextScale(value) ? value : DEFAULT_MESSAGE_TEXT_SCALE;
 };
 
 export const getLastViewedTeamIdAndServer = async () => {

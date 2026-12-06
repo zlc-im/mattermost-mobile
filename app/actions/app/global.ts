@@ -81,6 +81,10 @@ export const storeTabletPanelHidden = async (hidden: boolean) => {
     return storeGlobal(GLOBAL_IDENTIFIERS.TABLET_PANEL_HIDDEN, hidden, false);
 };
 
+export const storeMessageTextScale = async (scale: number) => {
+    return storeGlobal(GLOBAL_IDENTIFIERS.MESSAGE_TEXT_SCALE, scale, false);
+};
+
 export const storeLastViewedTeamIdAndServer = async (teamId: string) => {
     const currentServerUrl = await getActiveServerUrl();
 
