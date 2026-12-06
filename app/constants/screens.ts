@@ -71,6 +71,7 @@ const SETTINGS_DISPLAY = 'settings_display';
 const SETTINGS_DISPLAY_CLOCK = 'settings_display_clock';
 const SETTINGS_DISPLAY_CRT = 'settings_display_crt';
 const SETTINGS_DISPLAY_THEME = 'settings_display_theme';
+const SETTINGS_DISPLAY_TEXT_SIZE = 'settings_display_text_size';
 const SETTINGS_DISPLAY_TIMEZONE = 'settings_display_timezone';
 const SETTINGS_DISPLAY_TIMEZONE_SELECT = 'settings_display_timezone_select';
 const SETTINGS_NOTIFICATION = 'settings_notification';
@@ -158,6 +159,7 @@ export default {
     SETTINGS_DISPLAY_CLOCK,
     SETTINGS_DISPLAY_CRT,
     SETTINGS_DISPLAY_THEME,
+    SETTINGS_DISPLAY_TEXT_SIZE,
     SETTINGS_DISPLAY_TIMEZONE,
     SETTINGS_DISPLAY_TIMEZONE_SELECT,
     SETTINGS_NOTIFICATION,

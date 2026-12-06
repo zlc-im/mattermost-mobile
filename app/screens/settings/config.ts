@@ -81,6 +81,10 @@ const messages = defineMessages({
         defaultMessage: 'Theme',
         id: 'mobile.display_settings.theme',
     },
+    text_size: {
+        defaultMessage: 'Message text size',
+        id: 'mobile.display_settings.textSize',
+    },
     timezone: {
         defaultMessage: 'Timezone',
         id: 'mobile.display_settings.timezone',
@@ -178,6 +182,12 @@ export const DisplayOptionConfig: Record<string, SettingConfigDetails> = {
         id: messages.theme.id,
         icon: 'palette-outline',
         testID: messages.theme.id,
+    },
+    text_size: {
+        defaultMessage: messages.text_size.defaultMessage,
+        id: messages.text_size.id,
+        icon: 'format-letter-case',
+        testID: messages.text_size.id,
     },
     timezone: {
         defaultMessage: messages.timezone.defaultMessage,

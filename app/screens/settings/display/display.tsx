@@ -9,9 +9,11 @@ import SettingItem from '@components/settings/item';
 import {Screens} from '@constants';
 import {useTheme} from '@context/theme';
 import useAndroidHardwareBackHandler from '@hooks/android_back_handler';
+import {useMessageTextScale} from '@hooks/message_text_scale';
 import useUserTimezoneProps from '@hooks/user_timezone';
 import {usePreventDoubleTap} from '@hooks/utils';
 import {navigateBack, navigateToSettingsScreen} from '@screens/navigation';
+import {textSizeLabel} from '@screens/settings/display_text_size/display_text_size';
 
 import type UserModel from '@typings/database/models/servers/user';
 
@@ -61,6 +63,7 @@ const Display = ({currentUser, hasMilitaryTimeFormat, isCRTEnabled, isCRTSwitchE
     const theme = useTheme();
 
     const timezone = useUserTimezoneProps(currentUser);
+    const textScale = useMessageTextScale();
 
     const goToThemeSettings = usePreventDoubleTap(useCallback(() => {
         navigateToSettingsScreen(Screens.SETTINGS_DISPLAY_THEME);
@@ -68,6 +71,10 @@ const Display = ({currentUser, hasMilitaryTimeFormat, isCRTEnabled, isCRTSwitchE
 
     const goToClockDisplaySettings = usePreventDoubleTap(useCallback(() => {
         navigateToSettingsScreen(Screens.SETTINGS_DISPLAY_CLOCK);
+    }, []));
+
+    const goToTextSizeSettings = usePreventDoubleTap(useCallback(() => {
+        navigateToSettingsScreen(Screens.SETTINGS_DISPLAY_TEXT_SIZE);
     }, []));
 
     const goToTimezoneSettings = usePreventDoubleTap(useCallback(() => {
@@ -95,6 +102,12 @@ const Display = ({currentUser, hasMilitaryTimeFormat, isCRTEnabled, isCRTSwitchE
                 onPress={goToClockDisplaySettings}
                 info={intl.formatMessage(hasMilitaryTimeFormat ? TIME_FORMAT[1] : TIME_FORMAT[0])}
                 testID='display_settings.clock_display.option'
+            />
+            <SettingItem
+                optionName='text_size'
+                onPress={goToTextSizeSettings}
+                info={intl.formatMessage(textSizeLabel, {percent: textScale})}
+                testID='display_settings.text_size.option'
             />
             <SettingItem
                 optionName='timezone'
