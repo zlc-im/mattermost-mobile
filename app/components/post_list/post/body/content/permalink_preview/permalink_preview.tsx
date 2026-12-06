@@ -21,10 +21,12 @@ import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
 import {useUserLocale} from '@context/user_locale';
 import {useIsTablet, useWindowDimensions} from '@hooks/device';
+import {useMessageTextFactor} from '@hooks/message_text_scale';
 import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {usePreventDoubleTap} from '@hooks/utils';
 import EphemeralStore from '@store/ephemeral_store';
 import {isErrorWithStatusCode} from '@utils/errors';
+import {scaleTextStyle} from '@utils/message_text_scale';
 import {getPermalinkRedactedFileCount, getPostTranslatedMessage, getPostTranslation} from '@utils/post';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
@@ -169,6 +171,8 @@ const PermalinkPreview = ({
     const isTablet = useIsTablet();
     const tabletSidebarWidth = useTabletSidebarWidth();
     const styles = getStyleSheet(theme);
+    const textFactor = useMessageTextFactor();
+    const messageTextStyle = useMemo(() => scaleTextStyle(styles.messageText, textFactor), [styles.messageText, textFactor]);
     const [showGradient, setShowGradient] = useState(false);
 
     const maxWidth = useMemo(() => {
@@ -328,16 +332,17 @@ const PermalinkPreview = ({
 
                     <View style={styles.messageContainer}>
                         <Markdown
-                            baseTextStyle={styles.messageText}
+                            baseTextStyle={messageTextStyle}
                             channelId={embedData.channel_id}
                             location={location}
                             theme={theme}
                             value={truncatedMessage}
                             mentionKeys={mentionKeys}
+                            textScale={textFactor}
                         />
                         {isEdited ? (
                             <EditedIndicator
-                                baseTextStyle={styles.messageText}
+                                baseTextStyle={messageTextStyle}
                                 theme={theme}
                                 context={EDITED_INDICATOR_CONTEXT}
                                 iconSize={12}

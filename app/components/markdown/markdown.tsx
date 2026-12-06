@@ -16,6 +16,7 @@ import FormattedText from '@components/formatted_text';
 import {useServerUrl} from '@context/server';
 import {logError} from '@utils/log';
 import {computeTextStyle, getMarkdownBlockStyles, getMarkdownTextStyles} from '@utils/markdown';
+import {scaleMarkdownTextStyles} from '@utils/message_text_scale';
 import PostListPerformance from '@utils/performance/post_list_performance';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
@@ -89,6 +90,9 @@ export type MarkdownProps = {
     /** integration_format for postActionWithCookie when mmBlocksActionCookie is set. */
     integrationFormat?: PostActionIntegrationFormat;
     isUnsafeLinksPost?: boolean;
+
+    /** Multiplier for the size of sized markdown text (headings, code blocks). Defaults to 1. */
+    textScale?: number;
 }
 
 const getStyleSheet = makeStyleSheetFromTheme((theme) => {
@@ -197,10 +201,11 @@ const Markdown = ({
     mmBlocksActionCookie,
     integrationFormat,
     isUnsafeLinksPost,
+    textScale = 1,
 }: MarkdownProps) => {
     const style = getStyleSheet(theme);
     const blockStyles = useMemo<MarkdownBlockStyles>(() => getMarkdownBlockStyles(theme), [theme]);
-    const textStyles = useMemo<MarkdownTextStyles>(() => getMarkdownTextStyles(theme), [theme]);
+    const textStyles = useMemo<MarkdownTextStyles>(() => scaleMarkdownTextStyles(getMarkdownTextStyles(theme), textScale), [theme, textScale]);
     const managedConfig = useManagedConfig<ManagedConfig>();
     const serverUrl = useServerUrl();
 

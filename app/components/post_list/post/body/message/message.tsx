@@ -10,7 +10,9 @@ import Markdown from '@components/markdown';
 import {isChannelMentions} from '@components/markdown/channel_mention/channel_mention';
 import {Screens} from '@constants';
 import {usePostConfig} from '@context/post_config';
+import {useMessageTextFactor} from '@hooks/message_text_scale';
 import {useShowMoreAnimatedStyle} from '@hooks/show_more';
+import {scaleTextStyle} from '@utils/message_text_scale';
 import {getPostTranslatedMessage, getPostTranslation, isFromBot, isFromPlugin, isFromWebhook, isPostEphemeral} from '@utils/post';
 import {makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
@@ -80,6 +82,8 @@ const Message = ({
     const maxHeight = Math.round((dimensions.height * 0.5) + SHOW_MORE_HEIGHT);
     const animatedStyle = useShowMoreAnimatedStyle(height, maxHeight, open);
     const style = getStyleSheet(theme);
+    const textFactor = useMessageTextFactor();
+    const messageTextStyle = useMemo(() => scaleTextStyle(style.message, textFactor), [style.message, textFactor]);
     const postConfig = usePostConfig();
     const intl = useIntl();
 
@@ -137,7 +141,7 @@ const Message = ({
                     >
                         <Markdown
                             allowInlineActions={allowInlineActions}
-                            baseTextStyle={style.message}
+                            baseTextStyle={messageTextStyle}
                             channelId={post.channelId}
                             channelMentions={channelMentions}
                             imagesMetadata={imagesMetadata}
@@ -153,6 +157,7 @@ const Message = ({
                             searchPatterns={searchPatterns}
                             theme={theme}
                             isUnsafeLinksPost={Boolean(post.props?.unsafe_links && post.props.unsafe_links !== '')}
+                            textScale={textFactor}
                         />
                     </View>
                 </ScrollView>

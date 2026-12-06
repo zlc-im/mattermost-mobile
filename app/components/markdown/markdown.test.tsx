@@ -322,4 +322,25 @@ describe('Markdown', () => {
             expect(screen.getByText('Call 555-123-4567')).toBeVisible();
         });
     });
+
+    describe('text scale', () => {
+        const headingSize = (scale?: number) => {
+            const {unmount} = renderWithIntl(
+                <Markdown
+                    {...baseProps}
+                    value='# Big'
+                    textScale={scale}
+                />,
+            );
+            const style = StyleSheet.flatten(screen.getByTestId('markdown_heading').props.style);
+            unmount();
+            return {fontSize: style.fontSize, lineHeight: style.lineHeight};
+        };
+
+        it('scales heading size and line height with textScale', () => {
+            const heading = typography('Heading', 700);
+            expect(headingSize()).toEqual({fontSize: heading.fontSize, lineHeight: heading.lineHeight});
+            expect(headingSize(1.5)).toEqual({fontSize: heading.fontSize! * 1.5, lineHeight: heading.lineHeight! * 1.5});
+        });
+    });
 });
