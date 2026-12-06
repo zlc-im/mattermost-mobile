@@ -7,9 +7,9 @@ import {TouchableWithoutFeedback, useWindowDimensions} from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import ExpoImage from '@components/expo_image';
-import {View as ViewConstants} from '@constants';
 import {GalleryInit} from '@context/gallery';
 import {useGalleryItem} from '@hooks/gallery';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {lookupMimeType} from '@utils/file';
 import {openGalleryAtIndex} from '@utils/gallery';
 import {isTablet} from '@utils/helpers';
@@ -50,23 +50,24 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => {
     };
 });
 
-const getViewPostWidth = (isReplyPost: boolean, deviceHeight: number, deviceWidth: number) => {
+const getViewPostWidth = (isReplyPost: boolean, deviceHeight: number, deviceWidth: number, sidebarWidth: number) => {
     const deviceSize = deviceWidth > deviceHeight ? deviceHeight : deviceWidth;
     const viewPortWidth = deviceSize - VIEWPORT_IMAGE_OFFSET - (isReplyPost ? VIEWPORT_IMAGE_REPLY_OFFSET : 0);
-    const tabletOffset = isTablet() ? ViewConstants.TABLET_SIDEBAR_WIDTH : 0;
+    const tabletOffset = isTablet() ? sidebarWidth : 0;
 
     return viewPortWidth - tabletOffset;
 };
 
 const OpengraphImage = ({isReplyPost, layoutWidth, location, metadata, openGraphImages, postId, theme}: OpengraphImageProps) => {
     const dimensions = useWindowDimensions();
+    const tabletSidebarWidth = useTabletSidebarWidth();
     const style = getStyleSheet(theme);
     const galleryIdentifier = `${postId}-OpenGraphImage-${location}`;
 
     const bestDimensions = useMemo(() => ({
         height: MAX_IMAGE_HEIGHT,
-        width: layoutWidth || getViewPostWidth(isReplyPost, dimensions.height, dimensions.width),
-    }), [layoutWidth, isReplyPost, dimensions.height, dimensions.width]);
+        width: layoutWidth || getViewPostWidth(isReplyPost, dimensions.height, dimensions.width, tabletSidebarWidth),
+    }), [layoutWidth, isReplyPost, dimensions.height, dimensions.width, tabletSidebarWidth]);
     const bestImage = getNearestPoint(bestDimensions, openGraphImages, 'width', 'height');
     const imageUrl = (bestImage.secure_url || bestImage.url)!;
 
@@ -88,7 +89,7 @@ const OpengraphImage = ({isReplyPost, layoutWidth, location, metadata, openGraph
 
     let imageDimensions = bestDimensions;
     if (ogImage?.width && ogImage?.height) {
-        imageDimensions = calculateDimensions(ogImage.height, ogImage.width, (layoutWidth || getViewPostWidth(isReplyPost, dimensions.height, dimensions.width)) - 20);
+        imageDimensions = calculateDimensions(ogImage.height, ogImage.width, (layoutWidth || getViewPostWidth(isReplyPost, dimensions.height, dimensions.width, tabletSidebarWidth)) - 20);
     }
 
     const onPress = () => {

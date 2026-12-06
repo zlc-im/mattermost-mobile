@@ -263,6 +263,12 @@ describe('getViewPortWidth', () => {
         const result = getViewPortWidth(true, true);
         expect(result).toBe(440);
     });
+
+    it('should subtract the live tablet sidebar width when given', () => {
+        expect(getViewPortWidth(false, true, false, 0)).toBe(580);
+        expect(getViewPortWidth(false, true, false, 50)).toBe(530);
+        expect(getViewPortWidth(false, false, false, 50)).toBe(580);
+    });
 });
 
 describe('isGifTooLarge', () => {

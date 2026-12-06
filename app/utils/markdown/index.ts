@@ -236,6 +236,7 @@ export const getMarkdownImageSize = (
     knownSize?: PostImage,
     layoutWidth?: number,
     layoutHeight?: number,
+    sidebarWidth?: number,
 ) => {
     let ratioW;
     let ratioH;
@@ -270,7 +271,7 @@ export const getMarkdownImageSize = (
     }
 
     // When no metadata and source size is not specified (full size svg's)
-    const width = layoutWidth || getViewPortWidth(isReplyPost, isTablet);
+    const width = layoutWidth || getViewPortWidth(isReplyPost, isTablet, false, sidebarWidth);
     return {width, height: layoutHeight || width};
 };
 

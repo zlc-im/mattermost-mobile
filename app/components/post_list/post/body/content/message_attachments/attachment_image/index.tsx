@@ -10,6 +10,7 @@ import ProgressiveImage from '@components/progressive_image';
 import {GalleryInit} from '@context/gallery';
 import {useIsTablet} from '@hooks/device';
 import {useGalleryItem} from '@hooks/gallery';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {lookupMimeType} from '@utils/file';
 import {openGalleryAtIndex} from '@utils/gallery';
 import {isGifTooLarge, calculateDimensions, getViewPortWidth} from '@utils/images';
@@ -57,7 +58,8 @@ const AttachmentImage = ({imageUrl, imageMetadata, layoutWidth, location, postId
     const [error, setError] = useState(false);
     const fileId = useMemo(() => `uid-${urlSafeBase64Encode(imageUrl)}`, [imageUrl]);
     const isTablet = useIsTablet();
-    const {height, width} = calculateDimensions(imageMetadata.height, imageMetadata.width, layoutWidth || getViewPortWidth(false, isTablet, true));
+    const tabletSidebarWidth = useTabletSidebarWidth();
+    const {height, width} = calculateDimensions(imageMetadata.height, imageMetadata.width, layoutWidth || getViewPortWidth(false, isTablet, true, tabletSidebarWidth));
     const style = getStyleSheet(theme);
     const progressiveImageStyle = useMemo(() => ({width, height}), [width, height]);
 

@@ -82,12 +82,17 @@ export const calculateDimensions = (height?: number, width?: number, viewPortWid
     };
 };
 
-export function getViewPortWidth(isReplyPost: boolean, tabletOffset = false, imageAttachmentOffset = false) {
+/**
+ * Width available for post content.
+ * `tabletOffset` subtracts the tablet side panel; pass its live width as
+ * `sidebarWidth` (0 while the panel is hidden, see useTabletSidebarWidth).
+ */
+export function getViewPortWidth(isReplyPost: boolean, tabletOffset = false, imageAttachmentOffset = false, sidebarWidth: number = View.TABLET_SIDEBAR_WIDTH) {
     const {width, height} = RNUtils.getWindowDimensions();
     let portraitPostWidth = Math.min(width, height) - VIEWPORT_IMAGE_OFFSET;
 
     if (tabletOffset) {
-        portraitPostWidth -= View.TABLET_SIDEBAR_WIDTH;
+        portraitPostWidth -= sidebarWidth;
     }
 
     if (isReplyPost) {

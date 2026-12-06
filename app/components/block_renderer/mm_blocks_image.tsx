@@ -13,6 +13,7 @@ import FileIcon from '@components/files/file_icon';
 import {GalleryInit} from '@context/gallery';
 import {useIsTablet} from '@hooks/device';
 import {useGalleryItem} from '@hooks/gallery';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {lookupMimeType} from '@utils/file';
 import {openGalleryAtIndex} from '@utils/gallery';
 import {getViewPortWidth, isGifTooLarge} from '@utils/images';
@@ -65,7 +66,8 @@ const MmBlocksImageContent = ({
     const {location, postId} = useContext(MmBlocksRenderContext)!;
     const galleryIdentifier = `${postId}-MmBlocksImage-${location}`;
     const isTablet = useIsTablet();
-    const viewPortWidth = getViewPortWidth(false, isTablet);
+    const tabletSidebarWidth = useTabletSidebarWidth();
+    const viewPortWidth = getViewPortWidth(false, isTablet, false, tabletSidebarWidth);
     const style = getStyleSheet(theme);
     const [loadError, setLoadError] = useState(false);
     const [intrinsicSize, setIntrinsicSize] = useState<{width: number; height: number} | undefined>(undefined);

@@ -13,6 +13,7 @@ import {useServerUrl} from '@context/server';
 import {useIsTablet} from '@hooks/device';
 import useDidUpdate from '@hooks/did_update';
 import {useGalleryItem} from '@hooks/gallery';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {lookupMimeType} from '@utils/file';
 import {openGalleryAtIndex} from '@utils/gallery';
 import {calculateDimensions, getViewPortWidth, isGifTooLarge} from '@utils/images';
@@ -57,8 +58,9 @@ const ImagePreview = ({expandedLink, isReplyPost, layoutWidth, link, location, m
         fileId.current = `uid-${urlSafeBase64Encode(imageUrl)}`;
     }
     const isTablet = useIsTablet();
+    const tabletSidebarWidth = useTabletSidebarWidth();
     const imageProps = secureGetFromRecord(metadata?.images, link);
-    const dimensions = calculateDimensions(imageProps?.height, imageProps?.width, layoutWidth || getViewPortWidth(isReplyPost, isTablet));
+    const dimensions = calculateDimensions(imageProps?.height, imageProps?.width, layoutWidth || getViewPortWidth(isReplyPost, isTablet, false, tabletSidebarWidth));
 
     const onError = useCallback(() => {
         setError(true);

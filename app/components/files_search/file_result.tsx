@@ -6,6 +6,7 @@ import {StyleSheet, View} from 'react-native';
 
 import File from '@components/files/file';
 import {useIsTablet, useWindowDimensions} from '@hooks/device';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {getViewPortWidth} from '@utils/images';
 
 import Options from './file_options/file_options';
@@ -50,6 +51,7 @@ const FileResult = ({
 }: Props) => {
     const elementsRef = useRef<View | null>(null);
     const isTablet = useIsTablet();
+    const tabletSidebarWidth = useTabletSidebarWidth();
     const isReplyPost = false;
 
     const [showOptions, setShowOptions] = useState<boolean>(false);
@@ -97,7 +99,7 @@ const FileResult = ({
                     optionSelected={showOptions}
                     showDate={true}
                     updateFileForGallery={updateFileForGallery}
-                    wrapperWidth={(getViewPortWidth(isReplyPost, isTablet) - 6)}
+                    wrapperWidth={(getViewPortWidth(isReplyPost, isTablet, false, tabletSidebarWidth) - 6)}
                 />
             </View>
             {showOptions && Boolean(xyOffset) &&

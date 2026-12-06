@@ -11,6 +11,7 @@ import {usePostConfig} from '@context/post_config';
 import {useIsTablet} from '@hooks/device';
 import {useImageAttachments} from '@hooks/files';
 import {useIsInViewPort} from '@hooks/in_viewport';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {usePreventDoubleTap} from '@hooks/utils';
 import {fileExists, isImage, isVideo} from '@utils/file';
 import {fileToGalleryItem, openGalleryAtIndex} from '@utils/gallery';
@@ -66,6 +67,7 @@ const Files = ({
     const galleryIdentifier = `${postId}-fileAttachments-${location}`;
     const inViewPort = useIsInViewPort(location, postId ?? '');
     const isTablet = useIsTablet();
+    const tabletSidebarWidth = useTabletSidebarWidth();
     const {canDownloadFiles, enableSecureFilePreview} = usePostConfig();
 
     // Validate local paths asynchronously after render
@@ -104,7 +106,7 @@ const Files = ({
         const shouldApplyFlex = items.length > 1 && !(isPermalinkPreview && !includeGutter);
         let container: StyleProp<ViewStyle> = shouldApplyFlex ? styles.rowItemContainer : undefined;
         const containerWithGutter = [container, styles.gutter];
-        const wrapperWidth = getViewPortWidth(isReplyPost, isTablet) - 6;
+        const wrapperWidth = getViewPortWidth(isReplyPost, isTablet, false, tabletSidebarWidth) - 6;
 
         return items.map((file, idx) => {
             if (moreImagesCount && idx === MAX_VISIBLE_ROW_IMAGES - 1) {
@@ -149,7 +151,7 @@ const Files = ({
         }
 
         const visibleImages = imageAttachments.slice(0, MAX_VISIBLE_ROW_IMAGES);
-        const portraitPostWidth = layoutWidth || (getViewPortWidth(isReplyPost, isTablet) - 6);
+        const portraitPostWidth = layoutWidth || (getViewPortWidth(isReplyPost, isTablet, false, tabletSidebarWidth) - 6);
 
         let nonVisibleImagesCount;
         if (imageAttachments.length > MAX_VISIBLE_ROW_IMAGES) {

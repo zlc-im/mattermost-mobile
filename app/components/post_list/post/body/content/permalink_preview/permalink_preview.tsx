@@ -16,12 +16,12 @@ import RedactedFilesPlaceholder from '@components/post_list/post/body/redacted_f
 import UnverifiedFilesPlaceholder from '@components/post_list/post/body/unverified_files_placeholder';
 import TranslateIcon from '@components/post_list/post/header/translate_icon';
 import ProfilePicture from '@components/profile_picture';
-import {View as ViewConstants} from '@constants';
 import {HTTP_FORBIDDEN, HTTP_NOT_FOUND} from '@constants/network';
 import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
 import {useUserLocale} from '@context/user_locale';
 import {useIsTablet, useWindowDimensions} from '@hooks/device';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {usePreventDoubleTap} from '@hooks/utils';
 import EphemeralStore from '@store/ephemeral_store';
 import {isErrorWithStatusCode} from '@utils/errors';
@@ -167,6 +167,7 @@ const PermalinkPreview = ({
     const locale = useUserLocale();
     const dimensions = useWindowDimensions();
     const isTablet = useIsTablet();
+    const tabletSidebarWidth = useTabletSidebarWidth();
     const styles = getStyleSheet(theme);
     const [showGradient, setShowGradient] = useState(false);
 
@@ -176,10 +177,10 @@ const PermalinkPreview = ({
         }
 
         const deviceSize = Math.min(dimensions.width, dimensions.height);
-        const availableWidth = deviceSize - ViewConstants.TABLET_SIDEBAR_WIDTH;
+        const availableWidth = deviceSize - tabletSidebarWidth;
 
         return Math.max(availableWidth - TABLET_PADDING_OFFSET, MIN_PERMALINK_WIDTH);
-    }, [dimensions.width, dimensions.height, isTablet]);
+    }, [dimensions.width, dimensions.height, isTablet, tabletSidebarWidth]);
 
     const maxPermalinkHeight = Math.round(dimensions.height * 0.5);
 

@@ -19,6 +19,7 @@ import {GalleryInit} from '@context/gallery';
 import {useServerUrl} from '@context/server';
 import {useIsTablet} from '@hooks/device';
 import {useGalleryItem} from '@hooks/gallery';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {bottomSheet, dismissBottomSheet} from '@screens/navigation';
 import {lookupMimeType} from '@utils/file';
 import {fileToGalleryItem, openGalleryAtIndex} from '@utils/gallery';
@@ -86,6 +87,7 @@ const MarkdownImage = ({
 }: MarkdownImageProps) => {
     const intl = useIntl();
     const isTablet = useIsTablet();
+    const tabletSidebarWidth = useTabletSidebarWidth();
     const style = getStyleSheet(theme);
     const managedConfig = useManagedConfig<ManagedConfig>();
     const sourceKey = removeImageProxyForKey(source);
@@ -104,7 +106,7 @@ const MarkdownImage = ({
 
     const fileInfo = useMemo(() => {
         const uri = source.startsWith('/') ? serverUrl + source : source;
-        const originalSize = getMarkdownImageSize(isReplyPost, isTablet, sourceSize, metadata, layoutWidth, layoutHeight);
+        const originalSize = getMarkdownImageSize(isReplyPost, isTablet, sourceSize, metadata, layoutWidth, layoutHeight, tabletSidebarWidth);
 
         const decodedLink = safeDecodeURIComponent(uri);
         let filename = parseUrl(decodedLink.substr(decodedLink.lastIndexOf('/'))).pathname.replace('/', '');
@@ -126,7 +128,7 @@ const MarkdownImage = ({
             width: originalSize.width,
             height: originalSize.height,
         } as FileInfo;
-    }, [source, serverUrl, isReplyPost, isTablet, sourceSize, metadata, layoutWidth, layoutHeight, genericFileId, postId]);
+    }, [source, serverUrl, isReplyPost, isTablet, sourceSize, metadata, layoutWidth, layoutHeight, tabletSidebarWidth, genericFileId, postId]);
 
     const handlePreviewImage = useCallback(() => {
         const item: GalleryItemType = {
@@ -143,7 +145,7 @@ const MarkdownImage = ({
         handlePreviewImage,
     );
 
-    const {height, width} = calculateDimensions(fileInfo.height, fileInfo.width, layoutWidth || getViewPortWidth(isReplyPost, isTablet));
+    const {height, width} = calculateDimensions(fileInfo.height, fileInfo.width, layoutWidth || getViewPortWidth(isReplyPost, isTablet, false, tabletSidebarWidth));
 
     const progressiveImageStyle = useMemo(() => ({width, height}), [width, height]);
 

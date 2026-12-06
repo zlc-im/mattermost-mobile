@@ -7,8 +7,10 @@ import React, {useMemo, type ComponentProps} from 'react';
 import {DeviceEventEmitter, Text, TouchableOpacity, View} from 'react-native';
 
 import {Events} from '@constants';
+import {TABLET_SIDEBAR_WIDTH} from '@constants/view';
 import {useIsTablet} from '@hooks/device';
 import {useImageAttachments} from '@hooks/files';
+import TabletPanelStore from '@store/tablet_panel_store';
 import TestHelper from '@test/test_helper';
 import {fileExists, isImage, isVideo} from '@utils/file';
 import {fileToGalleryItem, openGalleryAtIndex} from '@utils/gallery';
@@ -257,7 +259,7 @@ describe('Files', () => {
 
         expect(getByTestId('2-wrapperWidth')).toHaveTextContent('294');
         expect(getByTestId('image-row')).toHaveStyle({width: 294});
-        expect(getViewPortWidth).toHaveBeenCalledWith(false, false);
+        expect(getViewPortWidth).toHaveBeenCalledWith(false, false, false, TABLET_SIDEBAR_WIDTH);
 
         jest.mocked(getViewPortWidth).mockReturnValue(400);
         jest.mocked(useIsTablet).mockReturnValue(true);
@@ -271,7 +273,17 @@ describe('Files', () => {
 
         expect(getByTestId('2-wrapperWidth')).toHaveTextContent('394');
         expect(getByTestId('image-row')).toHaveStyle({width: 394});
-        expect(getViewPortWidth).toHaveBeenCalledWith(true, true);
+        expect(getViewPortWidth).toHaveBeenCalledWith(true, true, false, TABLET_SIDEBAR_WIDTH);
+
+        // Hidden tablet panel: the post area gets the panel's width back.
+        act(() => {
+            TabletPanelStore.setHidden(true);
+        });
+        rerender(<Files {...baseProps}/>);
+        expect(getViewPortWidth).toHaveBeenLastCalledWith(true, true, false, 0);
+        act(() => {
+            TabletPanelStore.setHidden(false);
+        });
     });
 
     it('calling onPress on the child should open gallery', async () => {

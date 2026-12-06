@@ -25,9 +25,9 @@ import CompassIcon, {type CompassIconName} from '@components/compass_icon';
 import Toast, {TOAST_HEIGHT} from '@components/toast';
 import {Screens} from '@constants';
 import {MESSAGE_TYPE, SNACK_BAR_CONFIG} from '@constants/snack_bar';
-import {TABLET_SIDEBAR_WIDTH} from '@constants/view';
 import {useTheme} from '@context/theme';
 import {useIsTablet, useWindowDimensions} from '@hooks/device';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
 
@@ -120,6 +120,7 @@ const SnackBar = ({
     const intl = useIntl();
     const theme = useTheme();
     const isTablet = useIsTablet();
+    const tabletSidebarWidth = useTabletSidebarWidth();
     const {width: windowWidth, height: windowHeight} = useWindowDimensions();
     const offset = useSharedValue(0);
     const isPanned = useSharedValue(false);
@@ -153,7 +154,7 @@ const SnackBar = ({
     }, [windowHeight]);
 
     const snackBarStyle = useMemo(() => {
-        const diffWidth = windowWidth - TABLET_SIDEBAR_WIDTH;
+        const diffWidth = windowWidth - tabletSidebarWidth;
         let tabletStyle: Partial<ViewStyle>;
 
         switch (true) {
@@ -173,14 +174,14 @@ const SnackBar = ({
             case Boolean(sourceScreen) && caseScreens.includes(sourceScreen!):
                 tabletStyle = {
                     marginBottom: 0,
-                    marginHorizontal: TABLET_SIDEBAR_WIDTH,
+                    marginHorizontal: tabletSidebarWidth,
                     width: (SNACK_BAR_WIDTH / 100) * diffWidth,
                 };
                 break;
             default:
                 tabletStyle = {
                     marginBottom: 40,
-                    marginLeft: TABLET_SIDEBAR_WIDTH,
+                    marginLeft: tabletSidebarWidth,
                     width: (SNACK_BAR_WIDTH / 100) * diffWidth,
                 };
         }
@@ -190,7 +191,7 @@ const SnackBar = ({
             !description && styles.toastHeight,
             isTablet && tabletStyle,
         ] as StyleProp<ViewStyle>;
-    }, [windowWidth, styles.mobile, styles.toastHeight, description, isTablet, sourceScreen]);
+    }, [windowWidth, tabletSidebarWidth, styles.mobile, styles.toastHeight, description, isTablet, sourceScreen]);
 
     const toastStyle = useMemo(() => {
         let backgroundColor: string;

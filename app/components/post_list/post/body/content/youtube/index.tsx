@@ -7,6 +7,7 @@ import {StyleSheet, TouchableOpacity} from 'react-native';
 
 import {ExpoImageBackground} from '@components/expo_image';
 import {useIsTablet} from '@hooks/device';
+import {useTabletSidebarWidth} from '@hooks/tablet_panel';
 import {calculateDimensions, getViewPortWidth} from '@utils/images';
 import {changeOpacity} from '@utils/theme';
 import {getYouTubeVideoId, tryOpenURL} from '@utils/url';
@@ -47,12 +48,13 @@ const styles = StyleSheet.create({
 const YouTube = ({isReplyPost, layoutWidth, metadata}: YouTubeProps) => {
     const intl = useIntl();
     const isTablet = useIsTablet();
+    const tabletSidebarWidth = useTabletSidebarWidth();
     const link = metadata?.embeds![0].url;
     const videoId = getYouTubeVideoId(link);
     const dimensions = calculateDimensions(
         MAX_YOUTUBE_IMAGE_HEIGHT,
         MAX_YOUTUBE_IMAGE_WIDTH,
-        layoutWidth || (getViewPortWidth(isReplyPost, isTablet) - 6),
+        layoutWidth || (getViewPortWidth(isReplyPost, isTablet, false, tabletSidebarWidth) - 6),
     );
 
     const playYouTubeVideo = useCallback(() => {
